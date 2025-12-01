@@ -1,0 +1,554 @@
+/* =========================================================
+   Memória Engarrafada — Estilos (Contraste + Carousel + Vinhos)
+   ========================================================= */
+
+/* Paleta e base tipográfica */
+:root {
+  --wine: #b53a40;          /* vinho tinto profundo (detalhes) */
+  --wine-soft: #ca832d;     /* dourado âmbar para pequenos acentos */
+  --bg-main: #050509;       /* fundo geral muito escuro */
+  --bg-light: #0d0f16;      /* variação ligeiramente mais clara */
+  --text-main: #ffffff;     /* texto principal branco puro */
+  --text-muted: #e0dcf5;    /* texto secundário muito claro */
+  --card-surface: #141624;  /* cartão ligeiramente acima do fundo */
+  --card-surface-soft: #1b1e30;
+  --card-radius: 18px;
+  --transition-base: 0.4s ease;
+}
+
+/* Reset simples */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  font-size: 18px;          /* texto base maior */
+  line-height: 1.8;
+}
+
+/* 🔴 Todos os parágrafos em branco para garantir contraste */
+p {
+  color: var(--text-main);
+}
+
+/* Cabeçalhos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+/* Utilitários */
+.section-padding {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: clamp(2.3rem, 2.6vw + 0.6rem, 3rem); /* maior para sensação de slide */
+  margin-bottom: 1rem;
+  font-weight: bolder;
+  color: var(--wine); /* reforço explícito */
+}
+
+/* Texto de introdução muito legível */
+.section-intro {
+  color: var(--wine-soft);
+  font-size: 1.8rem;
+  line-height: 1.9;
+  
+}
+
+/* Navbar */
+.site-header .navbar {
+  background-color: rgba(5, 5, 9, 0.97) !important;
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.04em;
+  font-size: 1.25rem;
+  color: var(--text-main) !important;
+}
+
+.navbar-light .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.brand-highlight {
+  color: var(--wine);
+}
+
+.nav-link {
+  font-size: 0.95rem; /* links um pouco maiores */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e7e1ff !important;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--wine-soft) !important;
+}
+
+/* Hero */
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  padding-top: 6rem; /* compensar navbar fixed */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, #3c1821 0, #151927 40%, #050509 80%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(181, 58, 64, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 90% 80%, rgba(224, 164, 90, 0.18) 0, transparent 60%);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--wine-soft);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 3.4vw + 1rem, 3.6rem); /* título principal bem visível */
+}
+
+.hero-subtitle {
+  color: var(--text-main);
+  font-size: 1.4rem;
+}
+
+.hero-lead {
+  color: var(--text-muted);
+  max-width: 34rem;
+  font-size: 1.15rem;
+}
+
+.btn-hero {
+  background-color: var(--wine);
+  border-radius: 999px;
+  padding-inline: 1.8rem;
+  padding-block: 0.9rem;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  box-shadow: 0 14px 30px rgba(181, 58, 64, 0.55);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+.btn-hero:hover,
+.btn-hero:focus {
+  background-color: #922a32;
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Composição de garrafas no hero */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-bottle-composition {
+  position: relative;
+  width: min(320px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  height: 360px;
+  animation: float-slow 9s ease-in-out infinite alternate;
+}
+
+.bottle-card {
+  position: absolute;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #151623, #351826);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.65);
+}
+
+.bottle-card-main {
+  inset: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow: hidden; /* garante que a imagem não sai do cartão */
+}
+
+.bottle-card-secondary {
+  width: 90px;
+  height: 210px;
+  top: 24%;
+  background: linear-gradient(170deg, #1b1d2a, #3e1b2b);
+  opacity: 0.96;
+}
+
+.bottle-card-left {
+  left: -10%;
+}
+
+.bottle-card-right {
+  right: -10%;
+}
+
+.bottle-label {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bottle-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cards gerais */
+.card {
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: var(--card-surface);
+}
+
+.designer-card figure {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.designer-card img {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Conteúdo dos cards */
+.card-body {
+  padding: 1.7rem 1.9rem;
+  color: #e0dcf5;
+}
+
+.card-title {
+  margin-bottom: 0.6rem;
+  color: var(--text-main);
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* Texto dos cards */
+.card-text {
+  color: var(--text-main);
+  font-size: 1.4rem; /* mais legível */
+}
+
+.card-subtitle {
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  font-size: 0.95rem;
+}
+
+/* Propósitos */
+.purpose-card {
+  background-color: var(--card-surface);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.purpose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+  border-color: rgba(181, 58, 64, 0.5);
+}
+
+/* Experiência imersiva / História */
+.immersive-card {
+  background-color: var(--card-surface-soft);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.immersive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+  border-color: rgba(224, 164, 90, 0.4);
+}
+
+/* Wine cards */
+.wine-card {
+  background-color: var(--card-surface-soft);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.wine-card:hover {
+  transform: translateY(-8px) rotate3d(1, -1, 0, 4deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  border-color: rgba(181, 58, 64, 0.7);
+}
+
+/* Placeholder das imagens de vinho — imagem inteira, na vertical, dentro do cartão */
+.wine-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4; /* garrafa alta */
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  background: radial-gradient(circle at 20% 0%, #b53a40 0, #3a1822 55%, #0e0509 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 0.75rem; /* espaço para a imagem respirar sem ser cortada */
+}
+
+.wine-image-placeholder img {
+  height: 100%;       /* garante que cabe na vertical */
+  width: auto;        /* largura ajusta-se mantendo proporção */
+  max-height: 100%;
+  object-fit: contain; /* nunca corta a imagem */
+  display: block;
+  transition: filter var(--transition-base);
+}
+
+/* Hover sem cortar a imagem */
+.wine-card:hover .wine-image-placeholder img {
+  filter: brightness(1.08);
+}
+
+/* Vídeos */
+.video-card {
+  background-color: var(--card-surface);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+}
+
+.video-card iframe {
+  border-radius: 12px;
+}
+
+/* Designers */
+.designer-card {
+  background-color: var(--card-surface);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.designer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+}
+
+/* Footer */
+.site-footer {
+  background-color: #04040a;
+  color: #f3f3f3;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer .text-muted {
+  color: #cbc4e6 !important;
+}
+
+/* Fundo escuro para secções "claras" */
+.bg-light-subtle {
+  background-color: var(--bg-light);
+}
+
+/* ===============================
+   Carrossel da experiência imersiva
+   =============================== */
+
+#immersiveCarousel {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at top, rgba(181, 58, 64, 0.16) 0, transparent 55%),
+    radial-gradient(circle at bottom, rgba(224, 164, 90, 0.12) 0, transparent 60%),
+    #050509;
+  padding: 1.5rem 0 2.2rem;
+  overflow: hidden;
+}
+
+#immersiveCarousel .carousel-inner {
+  padding-inline: 1.5rem;
+}
+
+#immersiveCarousel .carousel-item {
+  transition:
+    opacity 0.6s ease-in-out,
+    transform 0.6s ease-in-out;
+}
+
+/* dá mais sensação de fade entre slides */
+#immersiveCarousel .carousel-item,
+#immersiveCarousel .carousel-item-next.carousel-item-start,
+#immersiveCarousel .carousel-item-prev.carousel-item-end {
+  opacity: 0;
+}
+
+#immersiveCarousel .carousel-item.active,
+#immersiveCarousel .carousel-item-next,
+#immersiveCarousel .carousel-item-prev {
+  opacity: 1;
+}
+
+/* indicadores */
+#immersiveCarousel .carousel-indicators {
+  margin-bottom: 0.2rem;
+}
+
+#immersiveCarousel .carousel-indicators [data-bs-target] {
+  background-color: rgba(224, 164, 90, 0.7);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+#immersiveCarousel .carousel-indicators .active {
+  background-color: var(--wine);
+  width: 22px;
+}
+
+/* controlos */
+#immersiveCarousel .carousel-control-prev,
+#immersiveCarousel .carousel-control-next {
+  width: auto;
+  padding: 0.5rem;
+}
+
+#immersiveCarousel .carousel-control-prev-icon,
+#immersiveCarousel .carousel-control-next-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  filter: invert(1);
+}
+
+/* reforço visual dos cartões dentro do carrossel */
+#immersiveCarousel .immersive-card {
+  background: linear-gradient(135deg, #1b1e30, #291624);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animações keyframes */
+
+/* Flutuar das garrafas no hero */
+@keyframes float-slow {
+  0% {
+    transform: translateY(6px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* Pulso suave do botão principal */
+@keyframes pulse-soft {
+  0% {
+    box-shadow: 0 12px 26px rgba(181, 58, 64, 0.4);
+  }
+  50% {
+    box-shadow: 0 18px 40px rgba(181, 58, 64, 0.8);
+  }
+  100% {
+    box-shadow: 0 12px 26px rgba(181, 58, 64, 0.4);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding-top: 5.2rem;
+    padding-bottom: 4rem;
+  }
+
+  #immersiveCarousel .carousel-inner {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Prefere redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
